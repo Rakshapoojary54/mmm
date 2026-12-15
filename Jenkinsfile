@@ -28,6 +28,7 @@ pipeline {
     }
     post {
         success {
-            echo "Pipeline successfull.Image  ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is avilable locally and in docker"
+            echo "Pipeline successfull! Image  ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is avilable locally and in docker"
         }
     }
+}
