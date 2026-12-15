@@ -17,17 +17,17 @@ pipeline {
         }
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t $(REGISTRY)/$(IMAGE_NAME):$(BUILD_NUMBER) ."
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
         stage('4.Push Image To Registry') {
             steps {
-                bat "docker push $(REGISTRY)/$(IMAGE_NAME):$(BUILD_NUMBER)"
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
             }
         }
     }
     post {
         success {
-            echo "Pipeline successfull.Image  $(REGISTRY)/$(IMAGE_NAME):$(BUILD_NUMBER) is avilable locally and in docker"
+            echo "Pipeline successfull.Image  ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is avilable locally and in docker"
         }
     }
